@@ -1,0 +1,94 @@
+---
+const { producto } = Astro.props;
+---
+
+<article class="tarjeta">
+  <div class="imagen-wrap">
+    <img src={producto.imagen} alt={producto.nombre} loading="lazy" />
+    {producto.destacado && <span class="etiqueta">Destacado</span>}
+  </div>
+
+  <div class="contenido">
+    <span class="categoria">{producto.categoria}</span>
+    <h2>{producto.nombre}</h2>
+    <p class="descripcion">{producto.descripcion}</p>
+    <p class="precio">${producto.precio.toFixed(2)}</p>
+  </div>
+</article>
+
+<style>
+  .tarjeta {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .imagen-wrap {
+    position: relative;
+    background: #f9fafb;
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 190px;
+  }
+
+  .imagen-wrap img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .etiqueta {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #be185d;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  .contenido {
+    padding: 1rem 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    flex: 1;
+  }
+
+  .categoria {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6b7280;
+    font-weight: 600;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #111827;
+  }
+
+  .descripcion {
+    margin: 0.25rem 0 0.75rem;
+    color: #4b5563;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    flex: 1;
+  }
+
+  .precio {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111827;
+  }
+</style>
